@@ -1,0 +1,260 @@
+[
+  {
+    "name": "map",
+    "family": "Value transformation and selection",
+    "familyKey": "value",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "R*"
+    ],
+    "parameter": "f : T → R",
+    "cue": "projection",
+    "intention": "Transform each value independently.",
+    "signature": "(T → R) → (T* → R*)",
+    "note": "Simplified index-independent projection; actual API also passes the source index.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/map.ts"
+  },
+  {
+    "name": "mapTo",
+    "family": "Value transformation and selection",
+    "familyKey": "value",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "R*"
+    ],
+    "parameter": "Value: r : R",
+    "cue": "projection",
+    "intention": "Replace every source value with the same supplied value.",
+    "signature": "R → (T* → R*)",
+    "note": "Deprecated; use map(() => value).",
+    "status": "deprecated",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/mapTo.ts"
+  },
+  {
+    "name": "pluck",
+    "family": "Value transformation and selection",
+    "familyKey": "value",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "(R | undefined)*"
+    ],
+    "parameter": "Path: keys",
+    "cue": "projection",
+    "intention": "Extract a nested property from each source value.",
+    "signature": "Key[] → (T* → (R | undefined)*)",
+    "note": "Deprecated; use map with optional chaining. The missing-property case yields undefined.",
+    "status": "deprecated",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/pluck.ts"
+  },
+  {
+    "name": "filter",
+    "family": "Value transformation and selection",
+    "familyKey": "value",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "T*"
+    ],
+    "parameter": "p : T → boolean",
+    "cue": "selection",
+    "intention": "Propagate only values satisfying a predicate.",
+    "signature": "(T → boolean) → (T* → T*)",
+    "note": "Simplified boolean predicate; type-guard overloads can narrow the output type.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/filter.ts"
+  },
+  {
+    "name": "scan",
+    "family": "State and sequence analysis",
+    "familyKey": "state",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "S*"
+    ],
+    "parameter": "S × T → S; seed S₀",
+    "cue": "feedback",
+    "intention": "Transform incoming values into evolving state.",
+    "signature": "(S × T → S) → S → (T* → S*)",
+    "note": "Seeded same-state-type case; seed is not emitted automatically.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/scan.ts"
+  },
+  {
+    "name": "reduce",
+    "family": "State and sequence analysis",
+    "familyKey": "state",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "S*"
+    ],
+    "parameter": "S × T → S; seed S₀",
+    "cue": "completion",
+    "intention": "Accumulate values and emit the final state on completion.",
+    "signature": "(S × T → S) → S → (T* → S*)",
+    "note": "Seeded case emits one final state on successful source completion, even for an empty source; unseeded empty source emits nothing.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/reduce.ts"
+  },
+  {
+    "name": "pairwise",
+    "family": "State and sequence analysis",
+    "familyKey": "state",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "(T × T)*"
+    ],
+    "parameter": "Previous: T?",
+    "cue": "feedback",
+    "intention": "Pair each value after the first with its predecessor.",
+    "signature": "T* → (T × T)*",
+    "note": "The first value is remembered but not emitted.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/pairwise.ts"
+  },
+  {
+    "name": "distinctUntilChanged",
+    "family": "State and sequence analysis",
+    "familyKey": "state",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "T*"
+    ],
+    "parameter": "Compare last emitted key",
+    "cue": "feedback",
+    "intention": "Suppress values equivalent to the last emitted value.",
+    "signature": "(T × T → boolean) → (T* → T*)",
+    "note": "Default comparator is ===; optional key selector compares keys of the current and last emitted values.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/distinctUntilChanged.ts"
+  },
+  {
+    "name": "debounceTime",
+    "family": "Time control and measurement",
+    "familyKey": "time",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "T*"
+    ],
+    "parameter": "Duration: Δt",
+    "cue": "clock",
+    "intention": "Emit the latest value after a quiet period, or on source completion.",
+    "signature": "Duration → (T* → T*)",
+    "note": "Default asyncScheduler; completion flushes a pending value; error and unsubscription discard it.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/debounceTime.ts"
+  },
+  {
+    "name": "delay",
+    "family": "Time control and measurement",
+    "familyKey": "time",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "T*"
+    ],
+    "parameter": "Duration or Date",
+    "cue": "clock",
+    "intention": "Defer the propagation of source values.",
+    "signature": "(Duration | Date) → (T* → T*)",
+    "note": "Default asyncScheduler; errors are not delayed. A Date defines a target time rather than a relative delay.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/delay.ts"
+  },
+  {
+    "name": "take",
+    "family": "Lifetime and recovery",
+    "familyKey": "life",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "T*"
+    ],
+    "parameter": "Count: n",
+    "cue": "cancel",
+    "intention": "Propagate at most the first n values, then complete.",
+    "signature": "number → (T* → T*)",
+    "note": "For a nonpositive count the result completes without subscribing to the source.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/take.ts"
+  },
+  {
+    "name": "takeUntil",
+    "family": "Lifetime and recovery",
+    "familyKey": "life",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "T*"
+    ],
+    "parameter": "Until next signal",
+    "cue": "cancel",
+    "intention": "Propagate source values until the control Observable emits.",
+    "signature": "U* → (T* → T*)",
+    "note": "Notifier completion alone does not stop the source. An emitted notifier value completes the result.",
+    "control": "U*",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/takeUntil.ts"
+  },
+  {
+    "name": "switchMap",
+    "family": "Stream coordination",
+    "familyKey": "coord",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "R*"
+    ],
+    "parameter": "f : T → R*",
+    "cue": "switch",
+    "intention": "Project to an inner stream and retain only the latest active inner.",
+    "signature": "(T → R*) → (T* → R*)",
+    "note": "A new outer value unsubscribes the previous inner; outer completion waits for the active inner. ObservableInput is simplified to Observable.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/switchMap.ts"
+  },
+  {
+    "name": "share",
+    "family": "Sharing and replay",
+    "familyKey": "share",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "T*"
+    ],
+    "parameter": "ShareConfig (optional)",
+    "cue": "fanout",
+    "intention": "Distribute one active source execution to multiple subscribers.",
+    "signature": "T* → T*",
+    "note": "Default connector is Subject; by default resets on error, completion and zero subscribers. One output Observable, not three separate returned streams.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/share.ts"
+  },
+  {
+    "name": "materialize",
+    "family": "Observation and notification",
+    "familyKey": "observe",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "Notification<T>*"
+    ],
+    "parameter": "Reify signals",
+    "cue": "signals",
+    "intention": "Represent next, error and completion signals as values.",
+    "signature": "T* → Notification<T>*",
+    "note": "Actual output type is Notification<T> & ObservableNotification<T>. A terminal source signal becomes a value followed by output completion.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/materialize.ts"
+  }
+]

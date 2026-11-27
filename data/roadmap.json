@@ -1,0 +1,169 @@
+[
+  {
+    "session": "01",
+    "name": "Fundamental operator patterns",
+    "operators": [
+      "map",
+      "mapTo",
+      "pluck",
+      "filter",
+      "scan",
+      "reduce",
+      "pairwise",
+      "distinctUntilChanged",
+      "debounceTime",
+      "delay",
+      "take",
+      "takeUntil",
+      "switchMap",
+      "share",
+      "materialize"
+    ]
+  },
+  {
+    "session": "02",
+    "name": "Selection and sequence boundaries",
+    "operators": [
+      "distinct",
+      "distinctUntilKeyChanged",
+      "elementAt",
+      "find",
+      "findIndex",
+      "first",
+      "last",
+      "single",
+      "skip",
+      "skipLast",
+      "skipUntil",
+      "skipWhile",
+      "takeLast",
+      "takeWhile"
+    ]
+  },
+  {
+    "session": "03",
+    "name": "Aggregation and completion",
+    "operators": [
+      "defaultIfEmpty",
+      "every",
+      "ignoreElements",
+      "isEmpty",
+      "throwIfEmpty",
+      "count",
+      "max",
+      "min",
+      "toArray",
+      "sequenceEqual"
+    ]
+  },
+  {
+    "session": "04",
+    "name": "Buffering, windowing and grouping",
+    "operators": [
+      "buffer",
+      "bufferCount",
+      "bufferTime",
+      "bufferToggle",
+      "bufferWhen",
+      "groupBy",
+      "partition",
+      "window",
+      "windowCount",
+      "windowTime",
+      "windowToggle",
+      "windowWhen"
+    ]
+  },
+  {
+    "session": "05",
+    "name": "Flattening and expansion",
+    "operators": [
+      "concatAll",
+      "concatMap",
+      "concatMapTo",
+      "exhaust",
+      "exhaustAll",
+      "exhaustMap",
+      "expand",
+      "flatMap",
+      "mergeAll",
+      "mergeMap",
+      "mergeMapTo",
+      "mergeScan",
+      "switchAll",
+      "switchMapTo",
+      "switchScan"
+    ]
+  },
+  {
+    "session": "06",
+    "name": "Stream coordination",
+    "operators": [
+      "combineAll",
+      "combineLatest",
+      "combineLatestAll",
+      "combineLatestWith",
+      "concat",
+      "concatWith",
+      "merge",
+      "mergeWith",
+      "race",
+      "raceWith",
+      "withLatestFrom",
+      "zip",
+      "zipAll",
+      "zipWith"
+    ]
+  },
+  {
+    "session": "07",
+    "name": "Time and scheduling",
+    "operators": [
+      "audit",
+      "auditTime",
+      "debounce",
+      "delayWhen",
+      "observeOn",
+      "sample",
+      "sampleTime",
+      "subscribeOn",
+      "throttle",
+      "throttleTime",
+      "timeInterval",
+      "timeout",
+      "timeoutWith",
+      "timestamp"
+    ]
+  },
+  {
+    "session": "08",
+    "name": "Lifecycle, recovery and observation",
+    "operators": [
+      "catchError",
+      "endWith",
+      "finalize",
+      "onErrorResumeNextWith",
+      "repeat",
+      "repeatWhen",
+      "retry",
+      "retryWhen",
+      "startWith",
+      "tap",
+      "dematerialize"
+    ]
+  },
+  {
+    "session": "09",
+    "name": "Sharing, replay and connection",
+    "operators": [
+      "connect",
+      "multicast",
+      "publish",
+      "publishBehavior",
+      "publishLast",
+      "publishReplay",
+      "refCount",
+      "shareReplay"
+    ]
+  }
+]
