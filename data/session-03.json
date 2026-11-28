@@ -1,0 +1,173 @@
+[
+  {
+    "name": "defaultIfEmpty",
+    "family": "Lifetime and recovery",
+    "familyKey": "life",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "(T | D)*"
+    ],
+    "parameter": "Default: d : D",
+    "cue": "completion",
+    "intention": "Forward source values; emit a default on empty completion.",
+    "signature": "D → (T* → (T | D)*)",
+    "note": "Normal source values pass through immediately. The default is emitted only when the source completes without a next value, followed by completion. An error or unsubscription does not emit a default.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/defaultIfEmpty.ts"
+  },
+  {
+    "name": "every",
+    "family": "State and sequence analysis",
+    "familyKey": "state",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "boolean*"
+    ],
+    "parameter": "p : T → boolean",
+    "cue": "selection",
+    "intention": "Emit false at the first failing value, or true on successful completion.",
+    "signature": "(T → boolean) → (T* → boolean*)",
+    "note": "Universal quantification over the sequence. False is decisive immediately and completes the result; true requires successful completion of the source. An empty source yields true. Predicate index and source arguments are omitted in the teaching signature.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/every.ts"
+  },
+  {
+    "name": "ignoreElements",
+    "family": "Lifetime and recovery",
+    "familyKey": "life",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "never*"
+    ],
+    "parameter": "Suppress next",
+    "cue": "selection",
+    "intention": "Suppress all values while preserving source completion and errors.",
+    "signature": "T* → never*",
+    "note": "The source remains subscribed until termination or explicit unsubscription. No next values are forwarded; normal completion and errors propagate. The never type describes the absence of next values, not an Observable that never completes.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/ignoreElements.ts"
+  },
+  {
+    "name": "isEmpty",
+    "family": "State and sequence analysis",
+    "familyKey": "state",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "boolean*"
+    ],
+    "parameter": "First next or complete",
+    "cue": "selection",
+    "intention": "Emit false at the first value, or true if the source completes empty.",
+    "signature": "T* → boolean*",
+    "note": "The first next causes false and immediate completion. If the source completes first, emit true and complete. A source error propagates; a source that never emits or completes leaves the result undecided.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/isEmpty.ts"
+  },
+  {
+    "name": "throwIfEmpty",
+    "family": "Lifetime and recovery",
+    "familyKey": "life",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "T*"
+    ],
+    "parameter": "Error factory (optional)",
+    "cue": "completion",
+    "intention": "Forward source values; signal an error on empty completion.",
+    "signature": "(() → E)? → (T* → T*)",
+    "note": "Normal source values pass through immediately. Empty successful completion becomes an error from the supplied factory, defaulting to EmptyError. Existing source errors propagate; cancellation does not invoke the factory. E describes the error object, not an output value type.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/throwIfEmpty.ts"
+  },
+  {
+    "name": "count",
+    "family": "State and sequence analysis",
+    "familyKey": "state",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "number*"
+    ],
+    "parameter": "p : T → boolean (optional)",
+    "cue": "completion",
+    "intention": "Count qualifying values and emit the total on source completion.",
+    "signature": "(T → boolean)? → (T* → number*)",
+    "note": "A seeded reduction starts at zero and increments for each qualifying value, or each value if no predicate is supplied. Empty completion yields zero. The total is emitted only on successful completion. The optional predicate also receives the index.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/count.ts"
+  },
+  {
+    "name": "max",
+    "family": "State and sequence analysis",
+    "familyKey": "state",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "T*"
+    ],
+    "parameter": "Compare (optional)",
+    "cue": "completion",
+    "intention": "Retain the maximum candidate and emit it on source completion.",
+    "signature": "(T × T → number)? → (T* → T*)",
+    "note": "An unseeded reduction retains the first value initially, then keeps the larger candidate using the supplied comparator or JavaScript >. A comparison tie selects the newer candidate. An empty source completes without a next value; a nonempty successfully completing source emits one candidate.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/max.ts"
+  },
+  {
+    "name": "min",
+    "family": "State and sequence analysis",
+    "familyKey": "state",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "T*"
+    ],
+    "parameter": "Compare (optional)",
+    "cue": "completion",
+    "intention": "Retain the minimum candidate and emit it on source completion.",
+    "signature": "(T × T → number)? → (T* → T*)",
+    "note": "An unseeded reduction retains the first value initially, then keeps the smaller candidate using the supplied comparator or JavaScript <. A comparison tie selects the newer candidate. An empty source completes without a next value; a nonempty successfully completing source emits one candidate.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/min.ts"
+  },
+  {
+    "name": "toArray",
+    "family": "State and sequence analysis",
+    "familyKey": "state",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "(T[])*"
+    ],
+    "parameter": "Collect all values",
+    "cue": "completion",
+    "intention": "Collect source values in order and emit the array on completion.",
+    "signature": "T* → (T[])*",
+    "note": "Allocates a fresh accumulator array per subscription and appends each next value. Empty successful completion emits an empty array. Errors or explicit unsubscription do not emit the array. Memory grows with the number of values; a never-completing source never emits the accumulated array.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/toArray.ts"
+  },
+  {
+    "name": "sequenceEqual",
+    "family": "Stream coordination",
+    "familyKey": "coord",
+    "inputs": [
+      "T*",
+      "T*"
+    ],
+    "outputs": [
+      "boolean*"
+    ],
+    "parameter": "Compare (optional)",
+    "cue": "completion",
+    "intention": "Compare two sequences for equality of values in emission order.",
+    "signature": "T* × T* × (T × T → boolean)? → boolean*",
+    "note": "Intended policy: compare corresponding values independently of emission times, emit false on a decisive mismatch, and true after both sequences complete with equal lengths. Default comparison is strict equality. The tagged implementation buffers unmatched values and can call a comparator with arguments in arrival-dependent order, so use a symmetric equality predicate. See the version-specific caveat below.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/sequenceEqual.ts"
+  }
+]

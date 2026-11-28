@@ -43,18 +43,18 @@ Completed: [gallery](session-02.md).
 
 ## Session 03 — Aggregation and completion (10)
 
-Planned.
+Completed: [gallery](session-03.md).
 
-- [ ] `defaultIfEmpty`
-- [ ] `every`
-- [ ] `ignoreElements`
-- [ ] `isEmpty`
-- [ ] `throwIfEmpty`
-- [ ] `count`
-- [ ] `max`
-- [ ] `min`
-- [ ] `toArray`
-- [ ] `sequenceEqual`
+- [x] `defaultIfEmpty`
+- [x] `every`
+- [x] `ignoreElements`
+- [x] `isEmpty`
+- [x] `throwIfEmpty`
+- [x] `count`
+- [x] `max`
+- [x] `min`
+- [x] `toArray`
+- [x] `sequenceEqual`
 
 ## Session 04 — Buffering, windowing and grouping (12)
 
