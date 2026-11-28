@@ -1,0 +1,242 @@
+[
+  {
+    "name": "distinct",
+    "family": "State and sequence analysis",
+    "familyKey": "state",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "T*"
+    ],
+    "parameter": "Key selector (optional)",
+    "cue": "feedback",
+    "intention": "Emit only the first occurrence of each key since the last reset.",
+    "signature": "(T → K)? × (U*)? → (T* → T*)",
+    "note": "Uses a per-subscription Set with SameValueZero equality. An optional flush Observable clears the set on next; its completion alone does not clear it. Without resets, memory may grow unbounded.",
+    "control": "U* (optional)",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/distinct.ts"
+  },
+  {
+    "name": "distinctUntilKeyChanged",
+    "family": "State and sequence analysis",
+    "familyKey": "state",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "T*"
+    ],
+    "parameter": "Property key; compare?",
+    "cue": "feedback",
+    "intention": "Emit the first value and later values whose selected property has changed.",
+    "signature": "Key × (K × K → boolean)? → (T* → T*)",
+    "note": "Compares the selected property of the current value with the last emitted value, using strict equality by default or a supplied comparator; emits whole source objects.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/distinctUntilKeyChanged.ts"
+  },
+  {
+    "name": "elementAt",
+    "family": "Value transformation and selection",
+    "familyKey": "value",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "(T | D)*"
+    ],
+    "parameter": "Index: i; default?",
+    "cue": "selection",
+    "intention": "Emit the value at a zero-based index, then complete.",
+    "signature": "number × D? → (T* → (T | D)*)",
+    "note": "A negative index throws at operator construction. If a nonnegative integer index is not reached before source completion, emit the supplied default or error with ArgumentOutOfRangeError. Successful selection completes early.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/elementAt.ts"
+  },
+  {
+    "name": "find",
+    "family": "Value transformation and selection",
+    "familyKey": "value",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "(T | undefined)*"
+    ],
+    "parameter": "p : T → boolean",
+    "cue": "selection",
+    "intention": "Emit the first matching value, or undefined if no match is found.",
+    "signature": "(T → boolean) → (T* → (T | undefined)*)",
+    "note": "Completes immediately after a match. A normally completing source without a match produces undefined. The actual predicate also receives the index and source; type-guard overloads may narrow the type.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/find.ts"
+  },
+  {
+    "name": "findIndex",
+    "family": "Value transformation and selection",
+    "familyKey": "value",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "number*"
+    ],
+    "parameter": "p : T → boolean",
+    "cue": "selection",
+    "intention": "Emit the index of the first matching value, or −1 if no match is found.",
+    "signature": "(T → boolean) → (T* → number*)",
+    "note": "The index is zero-based. A match completes the result early; −1 is emitted only when the source completes without a match. The actual predicate also receives index and source.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/findIndex.ts"
+  },
+  {
+    "name": "first",
+    "family": "Value transformation and selection",
+    "familyKey": "value",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "(T | D)*"
+    ],
+    "parameter": "Predicate?; default?",
+    "cue": "selection",
+    "intention": "Emit the first qualifying value, then complete.",
+    "signature": "(T → boolean)? × D? → (T* → (T | D)*)",
+    "note": "With no predicate, select the first value. If the source completes without a qualifying value, emit the explicitly supplied default or error with EmptyError. Predicate index/source and type guards are omitted here.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/first.ts"
+  },
+  {
+    "name": "last",
+    "family": "Value transformation and selection",
+    "familyKey": "value",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "(T | D)*"
+    ],
+    "parameter": "Predicate?; default?",
+    "cue": "completion",
+    "intention": "Emit the last qualifying value when the source completes.",
+    "signature": "(T → boolean)? × D? → (T* → (T | D)*)",
+    "note": "With no predicate, select the last value. Waits for successful source completion; emits the supplied default or errors with EmptyError if no qualifying value exists. Predicate index/source and type guards are omitted.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/last.ts"
+  },
+  {
+    "name": "single",
+    "family": "Value transformation and selection",
+    "familyKey": "value",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "T*"
+    ],
+    "parameter": "p : T → boolean (optional)",
+    "cue": "completion",
+    "intention": "Emit the unique qualifying value once source completion confirms uniqueness.",
+    "signature": "(T → boolean)? → (T* → T*)",
+    "note": "A second qualifying value immediately errors with SequenceError. On completion: empty source gives EmptyError; nonempty source without a match gives NotFoundError. Without a predicate, exactly one source value is required.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/single.ts"
+  },
+  {
+    "name": "skip",
+    "family": "Value transformation and selection",
+    "familyKey": "value",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "T*"
+    ],
+    "parameter": "Count: n",
+    "cue": "selection",
+    "intention": "Discard the first n values and propagate all remaining values.",
+    "signature": "number → (T* → T*)",
+    "note": "For a nonnegative integer count n, suppress the initial n source values. Nonpositive counts pass all values. No additional scheduling or early termination.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/skip.ts"
+  },
+  {
+    "name": "skipLast",
+    "family": "State and sequence analysis",
+    "familyKey": "state",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "T*"
+    ],
+    "parameter": "Count: n",
+    "cue": "feedback",
+    "intention": "Propagate values once n later values arrive, discarding the final n.",
+    "signature": "number → (T* → T*)",
+    "note": "For a positive integer n, uses a bounded ring buffer. Each value is released when n subsequent values have arrived. The retained tail is discarded on completion; nonpositive counts mirror the source.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/skipLast.ts"
+  },
+  {
+    "name": "skipUntil",
+    "family": "Lifetime and recovery",
+    "familyKey": "life",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "T*"
+    ],
+    "parameter": "Open on next signal",
+    "cue": "selection",
+    "intention": "Ignore source values until a control Observable emits, then propagate all later values.",
+    "signature": "U* → (T* → T*)",
+    "note": "The notifier is subscribed before the source; its first next opens the gate and unsubscribes the notifier. Notifier completion alone does not open the gate; errors propagate. The gate never closes again.",
+    "control": "U*",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/skipUntil.ts"
+  },
+  {
+    "name": "skipWhile",
+    "family": "Value transformation and selection",
+    "familyKey": "value",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "T*"
+    ],
+    "parameter": "p : T → boolean",
+    "cue": "selection",
+    "intention": "Discard values while the predicate is true, then propagate the rest.",
+    "signature": "(T → boolean) → (T* → T*)",
+    "note": "The first false result opens the gate and includes that value. The predicate is no longer evaluated after the gate opens. The actual predicate also receives a source index.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/skipWhile.ts"
+  },
+  {
+    "name": "takeLast",
+    "family": "State and sequence analysis",
+    "familyKey": "state",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "T*"
+    ],
+    "parameter": "Count: n",
+    "cue": "completion",
+    "intention": "Retain the latest n values and emit them in order on source completion.",
+    "signature": "number → (T* → T*)",
+    "note": "For positive integer n, retain at most n values and emit only on successful completion; errors discard the buffer. Nonpositive counts complete without subscribing to the source.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/takeLast.ts"
+  },
+  {
+    "name": "takeWhile",
+    "family": "Lifetime and recovery",
+    "familyKey": "life",
+    "inputs": [
+      "T*"
+    ],
+    "outputs": [
+      "T*"
+    ],
+    "parameter": "p : T → boolean; inclusive?",
+    "cue": "cancel",
+    "intention": "Propagate values while the predicate is true, then complete at the first failure.",
+    "signature": "(T → boolean) × boolean? → (T* → T*)",
+    "note": "The first failing value is excluded by default; inclusive=true emits it before completion. The actual predicate also receives the source index; type guards may narrow non-inclusive output.",
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/takeWhile.ts"
+  }
+]

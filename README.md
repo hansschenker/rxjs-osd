@@ -8,9 +8,10 @@ An Operator Signature Diagram combines Cω stream notation with an operator's es
 
 ## Catalogue
 
-**15 of 113 operator entries** documented in Session 01. The nine-session [roadmap](docs/roadmap.md) covers every public operator implementation entry in the tagged source directory, including deprecated aliases and legacy pipeable forms. Four internal helper files are excluded. Static creation functions outside that directory are not counted.
+**29 of 113 operator entries** documented in Sessions 01–02. The nine-session [roadmap](docs/roadmap.md) covers every public operator implementation entry in the tagged source directory, including deprecated aliases and legacy pipeable forms. Four internal helper files are excluded. Static creation functions outside that directory are not counted.
 
 - [Session 01 — Fundamental operator patterns (15 diagrams)](docs/session-01.md)
+- [Session 02 — Selection and sequence boundaries (14 diagrams)](docs/session-02.md)
 - [Visual standard and Cω notation](docs/standard.md)
 - [Full roadmap and progress](docs/roadmap.md)
 - [SVG diagrams](diagrams/)

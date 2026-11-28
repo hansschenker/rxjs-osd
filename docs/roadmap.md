@@ -24,22 +24,22 @@ Completed initial diagrams: [gallery](session-01.md).
 
 ## Session 02 — Selection and sequence boundaries (14)
 
-Planned.
+Completed: [gallery](session-02.md).
 
-- [ ] `distinct`
-- [ ] `distinctUntilKeyChanged`
-- [ ] `elementAt`
-- [ ] `find`
-- [ ] `findIndex`
-- [ ] `first`
-- [ ] `last`
-- [ ] `single`
-- [ ] `skip`
-- [ ] `skipLast`
-- [ ] `skipUntil`
-- [ ] `skipWhile`
-- [ ] `takeLast`
-- [ ] `takeWhile`
+- [x] `distinct`
+- [x] `distinctUntilKeyChanged`
+- [x] `elementAt`
+- [x] `find`
+- [x] `findIndex`
+- [x] `first`
+- [x] `last`
+- [x] `single`
+- [x] `skip`
+- [x] `skipLast`
+- [x] `skipUntil`
+- [x] `skipWhile`
+- [x] `takeLast`
+- [x] `takeWhile`
 
 ## Session 03 — Aggregation and completion (10)
 
